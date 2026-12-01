@@ -1,0 +1,30 @@
+{
+  "name": "tracegraph",
+  "version": "0.0.0",
+  "description": "Find, group, and track failures in AI agent traces",
+  "type": "module",
+  "bin": {
+    "tracegraph": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "show": "npm run build --silent && node scripts/show-trace.mjs",
+    "benchmark": "npm run build --silent && node scripts/benchmark.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@arizeai/openinference-semantic-conventions": "2.18.0"
+  }
+}
