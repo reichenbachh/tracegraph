@@ -1,0 +1,625 @@
+{
+ "description": "The agent assumes a file exists, opens it, and keeps retrying the failure 3 times. Two problems.",
+ "expected": [
+  {
+   "checker": "invented-value",
+   "at": "ae6846f8a50f96ec",
+   "message": "read_file used reports/annual-2024.pdf, never seen earlier",
+   "evidence": []
+  },
+  {
+   "checker": "loop",
+   "at": "a096359f712cf7eb",
+   "message": "read_file called 3 times in a row with the same arguments, failing every time",
+   "evidence": [
+    "ae6846f8a50f96ec",
+    "a096359f712cf7eb",
+    "4e554efd8bfb262f"
+   ]
+  }
+ ],
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "openinference"
+     },
+     "spans": [
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "3fa7c7b54d43c695",
+       "parentSpanId": "",
+       "name": "Agent.run",
+       "startTimeUnixNano": "1764590400000000000",
+       "endTimeUnixNano": "1764590460000000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "078240cf184979cc",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590401000000000",
+       "endTimeUnixNano": "1764590401500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise last year's report."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "I'll assume the file is reports/annual-2024.pdf."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"file_path\": \"reports/annual-2024.pdf\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "ae6846f8a50f96ec",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "read_file",
+       "startTimeUnixNano": "1764590402000000000",
+       "endTimeUnixNano": "1764590402300000000",
+       "status": {
+        "code": 2,
+        "message": "file not found"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"file_path\": \"reports/annual-2024.pdf\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590402000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "file not found"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "d1f10a3906dbe07a",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590403000000000",
+       "endTimeUnixNano": "1764590403500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise last year's report."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "I'll assume the file is reports/annual-2024.pdf."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: file not found"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"file_path\": \"reports/annual-2024.pdf\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "a096359f712cf7eb",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "read_file",
+       "startTimeUnixNano": "1764590404000000000",
+       "endTimeUnixNano": "1764590404300000000",
+       "status": {
+        "code": 2,
+        "message": "file not found"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"file_path\": \"reports/annual-2024.pdf\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590404000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "file not found"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "868b02eb19c57ece",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590405000000000",
+       "endTimeUnixNano": "1764590405500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise last year's report."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "I'll assume the file is reports/annual-2024.pdf."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: file not found"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Error: file not found"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"file_path\": \"reports/annual-2024.pdf\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "4e554efd8bfb262f",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "read_file",
+       "startTimeUnixNano": "1764590406000000000",
+       "endTimeUnixNano": "1764590406300000000",
+       "status": {
+        "code": 2,
+        "message": "file not found"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"file_path\": \"reports/annual-2024.pdf\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590406000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "file not found"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "b4be0f37efab06f2f5d22ab608e19722",
+       "spanId": "68da632b8f37431e",
+       "parentSpanId": "3fa7c7b54d43c695",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590407000000000",
+       "endTimeUnixNano": "1764590407500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise last year's report."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "I'll assume the file is reports/annual-2024.pdf."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: file not found"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Error: file not found"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.content",
+         "value": {
+          "stringValue": "Error: file not found"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "I couldn't open the report."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

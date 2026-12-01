@@ -1,0 +1,787 @@
+{
+ "description": "The agent scrolls a page 3 times; each scroll shows a new part. Progress, not a loop.",
+ "expected": [],
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "openinference"
+     },
+     "spans": [
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "400b4adbb5c5bdfb",
+       "parentSpanId": "",
+       "name": "Agent.run",
+       "startTimeUnixNano": "1764590400000000000",
+       "endTimeUnixNano": "1764590460000000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "02be6272cab49016",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590401000000000",
+       "endTimeUnixNano": "1764590401500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise https://docs.acme.io/changelog for me."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Opening it."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "visit_page"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"url\": \"https://docs.acme.io/changelog\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "80d259d4e2eb5f2c",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "visit_page",
+       "startTimeUnixNano": "1764590402000000000",
+       "endTimeUnixNano": "1764590402300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "visit_page"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"url\": \"https://docs.acme.io/changelog\"}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "Changelog (page 1 of 4) ..."
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "614286aac634f963",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590403000000000",
+       "endTimeUnixNano": "1764590403500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise https://docs.acme.io/changelog for me."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Opening it."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Changelog (page 1 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "page_down"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "cd8d99c077db1edc",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "page_down",
+       "startTimeUnixNano": "1764590404000000000",
+       "endTimeUnixNano": "1764590404300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "page_down"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "Changelog (page 2 of 4) ..."
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "f2aad6d9a7a7b3c0",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590405000000000",
+       "endTimeUnixNano": "1764590405500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise https://docs.acme.io/changelog for me."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Opening it."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Changelog (page 1 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Changelog (page 2 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "page_down"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "e00c9d2c26cd7755",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "page_down",
+       "startTimeUnixNano": "1764590406000000000",
+       "endTimeUnixNano": "1764590406300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "page_down"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "Changelog (page 3 of 4) ..."
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "b5dd78127b0e0902",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590407000000000",
+       "endTimeUnixNano": "1764590407500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise https://docs.acme.io/changelog for me."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Opening it."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Changelog (page 1 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Changelog (page 2 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.content",
+         "value": {
+          "stringValue": "Changelog (page 3 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "page_down"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "e075b6830fad5183",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "page_down",
+       "startTimeUnixNano": "1764590408000000000",
+       "endTimeUnixNano": "1764590408300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "page_down"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "Changelog (page 4 of 4) ..."
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ee5631e545c57660dc98fd28795cb9ff",
+       "spanId": "4af46268292d2b03",
+       "parentSpanId": "400b4adbb5c5bdfb",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590409000000000",
+       "endTimeUnixNano": "1764590409500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Summarise https://docs.acme.io/changelog for me."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Opening it."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Changelog (page 1 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Changelog (page 2 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.content",
+         "value": {
+          "stringValue": "Changelog (page 3 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.input_messages.8.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.8.message.content",
+         "value": {
+          "stringValue": "Reading on."
+         }
+        },
+        {
+         "key": "llm.input_messages.9.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.9.message.content",
+         "value": {
+          "stringValue": "Changelog (page 4 of 4) ..."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Here's the summary of the changelog."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

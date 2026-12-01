@@ -1,0 +1,835 @@
+{
+ "description": "A search keeps failing and the agent repeats it unchanged 4 times.",
+ "expected": [
+  {
+   "checker": "loop",
+   "at": "0cec5ec069b71470",
+   "message": "search called 4 times in a row with the same arguments, failing every time",
+   "evidence": [
+    "4fd5354858bd8f37",
+    "0cec5ec069b71470",
+    "3d9664f6fa96a2a4",
+    "a34b8207ea3be658"
+   ]
+  }
+ ],
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "openinference"
+     },
+     "spans": [
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "c13737bddeba43a6",
+       "parentSpanId": "",
+       "name": "Agent.run",
+       "startTimeUnixNano": "1764590400000000000",
+       "endTimeUnixNano": "1764590460000000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "6f7aee36dd5079cd",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590401000000000",
+       "endTimeUnixNano": "1764590401500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Find the release notes for version 2."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Searching."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "4fd5354858bd8f37",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "search",
+       "startTimeUnixNano": "1764590402000000000",
+       "endTimeUnixNano": "1764590402300000000",
+       "status": {
+        "code": 2,
+        "message": "rate limited"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590402000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "rate limited"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "5084c2b307ec96b6",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590403000000000",
+       "endTimeUnixNano": "1764590403500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Find the release notes for version 2."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Searching."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "0cec5ec069b71470",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "search",
+       "startTimeUnixNano": "1764590404000000000",
+       "endTimeUnixNano": "1764590404300000000",
+       "status": {
+        "code": 2,
+        "message": "rate limited"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590404000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "rate limited"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "657da26ee66a7b48",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590405000000000",
+       "endTimeUnixNano": "1764590405500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Find the release notes for version 2."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Searching."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "3d9664f6fa96a2a4",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "search",
+       "startTimeUnixNano": "1764590406000000000",
+       "endTimeUnixNano": "1764590406300000000",
+       "status": {
+        "code": 2,
+        "message": "rate limited"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590406000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "rate limited"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "6219dbdb105dbfba",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590407000000000",
+       "endTimeUnixNano": "1764590407500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Find the release notes for version 2."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Searching."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "a34b8207ea3be658",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "search",
+       "startTimeUnixNano": "1764590408000000000",
+       "endTimeUnixNano": "1764590408300000000",
+       "status": {
+        "code": 2,
+        "message": "rate limited"
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "search"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"query\": \"release notes version 2\"}"
+         }
+        }
+       ],
+       "events": [
+        {
+         "name": "exception",
+         "timeUnixNano": "1764590408000000000",
+         "attributes": [
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "rate limited"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "traceId": "ac0b8694a00e46f4d8009771e50f826c",
+       "spanId": "3621c176bb947048",
+       "parentSpanId": "c13737bddeba43a6",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590409000000000",
+       "endTimeUnixNano": "1764590409500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Find the release notes for version 2."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Searching."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.6.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.7.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.input_messages.8.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.8.message.content",
+         "value": {
+          "stringValue": "Trying again."
+         }
+        },
+        {
+         "key": "llm.input_messages.9.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.9.message.content",
+         "value": {
+          "stringValue": "Error: rate limited"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Sorry, I couldn't search right now."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

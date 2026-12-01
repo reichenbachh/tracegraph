@@ -1,0 +1,399 @@
+{
+ "description": "The agent visits a URL a search gave it, spelled slightly differently (http, trailing slash). Fine.",
+ "expected": [],
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "openinference"
+     },
+     "spans": [
+      {
+       "traceId": "18b248841a4b5dd0c7bc0e2652f7af90",
+       "spanId": "757883338485f4bf",
+       "parentSpanId": "",
+       "name": "Agent.run",
+       "startTimeUnixNano": "1764590400000000000",
+       "endTimeUnixNano": "1764590460000000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "18b248841a4b5dd0c7bc0e2652f7af90",
+       "spanId": "213ad9d2dd59df6a",
+       "parentSpanId": "757883338485f4bf",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590401000000000",
+       "endTimeUnixNano": "1764590401500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "How do I install the Acme CLI?"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Searching the docs."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "web_search"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"query\": \"acme cli install\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "18b248841a4b5dd0c7bc0e2652f7af90",
+       "spanId": "15a088c26f190e96",
+       "parentSpanId": "757883338485f4bf",
+       "name": "web_search",
+       "startTimeUnixNano": "1764590402000000000",
+       "endTimeUnixNano": "1764590402300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "web_search"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"query\": \"acme cli install\"}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "1. [Install the CLI](https://docs.acme.io/guide/install) - steps for macOS and Linux"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "18b248841a4b5dd0c7bc0e2652f7af90",
+       "spanId": "fee9804e5bc98f39",
+       "parentSpanId": "757883338485f4bf",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590403000000000",
+       "endTimeUnixNano": "1764590403500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "How do I install the Acme CLI?"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Searching the docs."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "1. [Install the CLI](https://docs.acme.io/guide/install) - steps for macOS and Linux"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Opening the install guide."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "visit_page"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"url\": \"http://docs.acme.io/guide/install/\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "18b248841a4b5dd0c7bc0e2652f7af90",
+       "spanId": "da408188602e92df",
+       "parentSpanId": "757883338485f4bf",
+       "name": "visit_page",
+       "startTimeUnixNano": "1764590404000000000",
+       "endTimeUnixNano": "1764590404300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "visit_page"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"url\": \"http://docs.acme.io/guide/install/\"}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "Install the CLI: brew install acme ..."
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "18b248841a4b5dd0c7bc0e2652f7af90",
+       "spanId": "217cc1afa0213391",
+       "parentSpanId": "757883338485f4bf",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590405000000000",
+       "endTimeUnixNano": "1764590405500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "How do I install the Acme CLI?"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Searching the docs."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "1. [Install the CLI](https://docs.acme.io/guide/install) - steps for macOS and Linux"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Opening the install guide."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "Install the CLI: brew install acme ..."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Run: brew install acme."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "description": "User gives an order ID; the agent looks it up, then refunds it. Nothing wrong.",
+ "expected": [],
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "support-agent"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "openinference"
+     },
+     "spans": [
+      {
+       "traceId": "57a50f3b85c8f849304114fe0ad9a76e",
+       "spanId": "91b7ce3e6f38750c",
+       "parentSpanId": "",
+       "name": "Agent.run",
+       "startTimeUnixNano": "1764590400000000000",
+       "endTimeUnixNano": "1764590460000000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "57a50f3b85c8f849304114fe0ad9a76e",
+       "spanId": "01d2fb55e64edbd3",
+       "parentSpanId": "91b7ce3e6f38750c",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590401000000000",
+       "endTimeUnixNano": "1764590401500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Please refund order ORD-1042, it arrived broken."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Let me look that order up."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "lookupOrder"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "57a50f3b85c8f849304114fe0ad9a76e",
+       "spanId": "18006599c94657bb",
+       "parentSpanId": "91b7ce3e6f38750c",
+       "name": "lookupOrder",
+       "startTimeUnixNano": "1764590402000000000",
+       "endTimeUnixNano": "1764590402300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "lookupOrder"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\"}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\", \"status\": \"delivered\", \"amount\": \"$40.00\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "57a50f3b85c8f849304114fe0ad9a76e",
+       "spanId": "bb81d4a0f8024017",
+       "parentSpanId": "91b7ce3e6f38750c",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590403000000000",
+       "endTimeUnixNano": "1764590403500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Please refund order ORD-1042, it arrived broken."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Let me look that order up."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\", \"status\": \"delivered\", \"amount\": \"$40.00\"}"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Found it. Issuing the refund."
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.name",
+         "value": {
+          "stringValue": "issueRefund"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.tool_calls.0.tool_call.function.arguments",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "57a50f3b85c8f849304114fe0ad9a76e",
+       "spanId": "bf10057ec0cbd21a",
+       "parentSpanId": "91b7ce3e6f38750c",
+       "name": "issueRefund",
+       "startTimeUnixNano": "1764590404000000000",
+       "endTimeUnixNano": "1764590404300000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "issueRefund"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\"}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"refundId\": \"RF-7731\", \"status\": \"ok\"}"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "57a50f3b85c8f849304114fe0ad9a76e",
+       "spanId": "3a883a05ddeb7607",
+       "parentSpanId": "91b7ce3e6f38750c",
+       "name": "llm.chat",
+       "startTimeUnixNano": "1764590405000000000",
+       "endTimeUnixNano": "1764590405500000000",
+       "status": {
+        "code": 1
+       },
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "system"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "You are a helpful support agent with tools."
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.1.message.content",
+         "value": {
+          "stringValue": "Please refund order ORD-1042, it arrived broken."
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.2.message.content",
+         "value": {
+          "stringValue": "Let me look that order up."
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.3.message.content",
+         "value": {
+          "stringValue": "{\"orderId\": \"ORD-1042\", \"status\": \"delivered\", \"amount\": \"$40.00\"}"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.input_messages.4.message.content",
+         "value": {
+          "stringValue": "Found it. Issuing the refund."
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.role",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "llm.input_messages.5.message.content",
+         "value": {
+          "stringValue": "{\"refundId\": \"RF-7731\", \"status\": \"ok\"}"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "Done: $40.00 refunded for ORD-1042 (refund RF-7731)."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
